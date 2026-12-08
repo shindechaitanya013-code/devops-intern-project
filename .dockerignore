@@ -1,2 +1,7 @@
 node_modules
 npm-debug.log
+.git
+test
+docs
+Jenkinsfile
+*.tar.gz
