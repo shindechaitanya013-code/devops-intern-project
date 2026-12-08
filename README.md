@@ -1,7 +1,7 @@
 # CI/CD Pipeline with Docker, GitHub Actions, Jenkins and AWS
 
 A Node.js (Express) application containerized with Docker and delivered through two pipelines:
-**GitHub Actions** for continuous integration, and **Jenkins on AWS EC2** for build, artifact storage and multi-environment deployment.
+**GitHub Actions** for continuous integration, and **Jenkins on AWS EC2** for build, artifact storage and multi-environment deployments.
 
 ## Tech Stack
 - Node.js + Express
