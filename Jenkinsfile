@@ -59,7 +59,7 @@ pipeline {
             steps {
                 sh '''
                     docker rm -f app-dev || true
-                    docker run -d --name app-dev -p 3001:$APP_PORT $IMAGE_NAME:$IMAGE_TAG
+                    docker run -d --name app-dev -p 3001:$APP_PORT -e APP_ENV=dev $IMAGE_NAME:$IMAGE_TAG
                     sleep 5
                     curl -f http://localhost:3001$HEALTH_PATH
                 '''
@@ -76,7 +76,7 @@ pipeline {
             steps {
                 sh '''
                     docker rm -f app-prod || true
-                    docker run -d --name app-prod -p 3002:$APP_PORT $IMAGE_NAME:$IMAGE_TAG
+                    docker run -d --name app-prod -p 3002:$APP_PORT -e APP_ENV=prod $IMAGE_NAME:$IMAGE_TAG
                     sleep 5
                     curl -f http://localhost:3002$HEALTH_PATH
                 '''
