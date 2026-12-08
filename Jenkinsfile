@@ -48,8 +48,9 @@ pipeline {
             steps {
                 // Uses the IAM role attached to the EC2 instance (no access keys stored)
                 sh '''
-                    tar --exclude=node_modules --exclude=.git -czf build-$IMAGE_TAG.tar.gz .
-                    aws s3 cp build-$IMAGE_TAG.tar.gz s3://$S3_BUCKET/builds/build-$IMAGE_TAG.tar.gz
+                    tar --exclude=node_modules --exclude=.git -czf /tmp/build-$IMAGE_TAG.tar.gz .
+                    aws s3 cp /tmp/build-$IMAGE_TAG.tar.gz s3://$S3_BUCKET/builds/build-$IMAGE_TAG.tar.gz
+                    rm -f /tmp/build-$IMAGE_TAG.tar.gz
                 '''
             }
         }
